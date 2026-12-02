@@ -589,6 +589,15 @@
             Amap
           </a>
         ` : '';
+        const dianping = restaurant && restaurant.Dianping ? restaurant.Dianping.trim() : '';
+        const dianpingHTML = dianping ? `
+          <a href="${escapeHTML(dianping)}" target="_blank" rel="noopener noreferrer" class="amap-pill-btn" title="Open in Dianping (大众点评)">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+            Dianping
+          </a>
+        ` : '';
 
         html += `
           <div class="timeline-card ${hasImage ? 'has-image' : 'no-image'}">
@@ -605,6 +614,7 @@
                 </span>
                 ` : ''}
                 ${amapHTML}
+                ${dianpingHTML}
               </div>
               <h3 class="timeline-topic-title">${escapeHTML(topicText)}</h3>
               ${hasDetail ? `<p class="timeline-detail-desc">${escapeHTML(descText.trim())}</p>` : ''}
@@ -726,6 +736,16 @@
         </a>
       ` : '';
 
+      const hasDianping = Boolean(item.Dianping && typeof item.Dianping === 'string' && item.Dianping.trim() !== '');
+      const dianpingHTML = hasDianping ? `
+        <a href="${escapeHTML(item.Dianping.trim())}" target="_blank" rel="noopener noreferrer" class="amap-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+          Dianping
+        </a>
+      ` : '';
+
       const hasLink = Boolean(item.Link && typeof item.Link === 'string' && item.Link.trim() !== '');
       const linkHTML = hasLink ? `
         <a href="${escapeHTML(item.Link.trim())}" target="_blank" rel="noopener noreferrer" class="amap-btn">
@@ -786,6 +806,7 @@
               </p>
               ` : ''}
               ${amapHTML}
+              ${dianpingHTML}
               ${linkHTML}
             </div>
           </div>
