@@ -98,7 +98,7 @@
             {
               "id": "chk_flight_outbound",
               "task": "เที่ยวบินขาไป TG614 BKK ✈ PEK (Air tickets - ฟ้าใสออกไปก่อน)",
-              "time_note": "29 ธ.ค. 2026 @ 10:40 AM - 03:50 PM",
+              "time_note": "29 ธ.ค. 2026 @ 10:10 AM - 03:50 PM",
               "channel_note": "สายการบิน Air tickets (฿15,380)",
               "badge_text": "Confirmed",
               "badge_type": "success"
