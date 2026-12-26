@@ -1029,6 +1029,82 @@ body {
   color: #475569;
 }
 
+/* Lama Temple worship route (numbered stops) */
+.route-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.route-stop {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.route-stop:last-child {
+  border-bottom: none;
+}
+
+.route-num {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-amber-glow);
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.route-cn {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.route-info {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.route-info-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+[data-theme="light"] .route-stop {
+  border-color: #E2E8F0;
+}
+
+[data-theme="light"] .route-num {
+  background: #FFEDD5;
+  color: #C2410C;
+}
+
+[data-theme="light"] .route-name {
+  color: #0F172A;
+}
+
+[data-theme="light"] .route-info {
+  color: #475569;
+}
+
+[data-theme="light"] .route-info-label {
+  color: #64748B;
+}
+
 /* Phones: stack each row instead of squeezing three columns */
 @media (max-width: 640px) {
   .park-plan-table thead {

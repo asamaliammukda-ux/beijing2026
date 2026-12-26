@@ -12,6 +12,7 @@
     itinerary: [],
     restaurants: [],
     parkPlan: [],
+    templeRoute: [],
     budget: [],
     checklist: {},
     hero: {},
@@ -27,6 +28,8 @@
   // Curated itinerary highlights shown first in the Itinerary filter bar (matched by Image path)
   // Itinerary card (matched by Image path) that gets the in-park schedule table from data/universal-plan.csv
   const PARK_PLAN_IMAGE = 'images/itinerary/universal-studios.jpg';
+  // Itinerary card that gets the worship route from data/yonghegong-route.csv
+  const TEMPLE_ROUTE_IMAGE = 'images/itinerary/lama-temple.jpg';
 
   const HIGHLIGHT_IMAGES = new Set([
     'images/itinerary/universal-studios.jpg',
@@ -168,13 +171,14 @@
     try {
       showLoadingState();
 
-      const [itineraryData, restaurantsData, budgetData, checklistRes, heroRes, parkPlanData] = await Promise.all([
+      const [itineraryData, restaurantsData, budgetData, checklistRes, heroRes, parkPlanData, templeRouteData] = await Promise.all([
         fetchAndParseCSV('data/itinerary.csv'),
         fetchAndParseCSV('data/restaurants.csv'),
         fetchAndParseCSV('data/budget.csv'),
         fetch('data/checklist.json'),
         fetch('data/hero.json'),
-        fetchAndParseCSV('data/universal-plan.csv').catch(() => [])
+        fetchAndParseCSV('data/universal-plan.csv').catch(() => []),
+        fetchAndParseCSV('data/yonghegong-route.csv').catch(() => [])
       ]);
 
       if (!checklistRes.ok) {
@@ -187,6 +191,7 @@
       state.itinerary = itineraryData;
       state.restaurants = restaurantsData;
       state.parkPlan = parkPlanData;
+      state.templeRoute = templeRouteData;
       state.budget = budgetData;
       state.checklist = await checklistRes.json();
       state.hero = await heroRes.json();
@@ -579,6 +584,7 @@
           </div>
         ` : '';
         const parkPlanHTML = item.Image === PARK_PLAN_IMAGE && state.parkPlan.length ? renderParkPlan(state.parkPlan) : '';
+        const templeRouteHTML = item.Image === TEMPLE_ROUTE_IMAGE && state.templeRoute.length ? renderTempleRoute(state.templeRoute) : '';
 
         const amapHTML = hasAmap ? `
           <a href="${escapeHTML(item.Amap.trim())}" target="_blank" rel="noopener noreferrer" class="amap-pill-btn" title="Open in Amap (高德地图)">
@@ -615,6 +621,7 @@
               </div>
               ` : ''}
               ${parkPlanHTML}
+              ${templeRouteHTML}
               ${showsHTML}
             </div>
           </div>
@@ -649,6 +656,34 @@
           <thead><tr><th scope="col">เวลา</th><th scope="col">โซน / เครื่องเล่น</th><th scope="col">Note</th></tr></thead>
           <tbody>${body}</tbody>
         </table>
+      </div>
+    `;
+  }
+
+  // Lama Temple worship route: one numbered stop per row, remaining columns as labelled lines
+  function renderTempleRoute(rows) {
+    const keys = Object.keys(rows[0]);
+    const [numKey, nameKey, cnKey, ...infoKeys] = keys;
+    const stops = rows.map(r => {
+      const cn = (r[cnKey] || '').trim();
+      const info = infoKeys
+        .filter(k => r[k] && r[k].trim() && r[k].trim() !== '—')
+        .map(k => `<p class="route-info"><span class="route-info-label">${escapeHTML(k)}:</span> ${escapeHTML(r[k].trim())}</p>`)
+        .join('');
+      return `
+        <li class="route-stop">
+          <span class="route-num">${escapeHTML(r[numKey] || '')}</span>
+          <div>
+            <p class="route-name">${escapeHTML(r[nameKey] || '')}${cn && cn !== '—' ? ` <span class="route-cn">${escapeHTML(cn)}</span>` : ''}</p>
+            ${info}
+          </div>
+        </li>
+      `;
+    }).join('');
+    return `
+      <div class="park-plan">
+        <span class="timeline-menu-label">เส้นทางไหว้พระวัดยงเหอกง</span>
+        <ol class="route-list">${stops}</ol>
       </div>
     `;
   }

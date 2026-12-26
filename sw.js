@@ -11,6 +11,7 @@ const PRECACHE_URLS = [
   'data/budget.csv',
   'data/checklist.json',
   'data/universal-plan.csv',
+  'data/yonghegong-route.csv',
   'images/hero-bg.jpg'
 ];
 
