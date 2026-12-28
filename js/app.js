@@ -323,7 +323,7 @@
 
   function startCountdown() {
     const departureAttr = elements.hero ? elements.hero.getAttribute('data-departure') : null;
-    state.targetDepartureDate = new Date(departureAttr || '2026-12-29T08:00:00+08:00');
+    state.targetDepartureDate = new Date(departureAttr || '2026-12-29T10:10:00+07:00');
 
     function updateTimer() {
       const now = new Date().getTime();
