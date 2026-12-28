@@ -671,7 +671,7 @@
     const stops = rows.map(r => {
       const cn = (r[cnKey] || '').trim();
       const info = infoKeys
-        .filter(k => r[k] && r[k].trim() && r[k].trim() !== '—')
+        .filter(k => k !== 'Image' && r[k] && r[k].trim() && r[k].trim() !== '—')
         .map(k => k === 'Amap'
           ? `<a href="${escapeHTML(r[k].trim())}" target="_blank" rel="noopener noreferrer" class="amap-pill-btn route-amap">Amap</a>`
           : `<p class="route-info"><span class="route-info-label">${escapeHTML(k)}:</span> ${escapeHTML(r[k].trim())}</p>`)
@@ -679,6 +679,7 @@
       return `
         <li class="route-stop">
           <span class="route-num">${escapeHTML(r[numKey] || '')}</span>
+          ${r.Image ? `<img class="route-thumb" src="${escapeHTML(r.Image)}" alt="${escapeHTML(r[nameKey] || '')}" loading="lazy">` : ''}
           <div>
             <p class="route-name">${escapeHTML(r[nameKey] || '')}${cn && cn !== '—' ? ` <span class="route-cn">${escapeHTML(cn)}</span>` : ''}</p>
             ${info}
@@ -690,6 +691,7 @@
       <div class="park-plan">
         <span class="timeline-menu-label">${escapeHTML(title)}</span>
         <ol class="route-list">${stops}</ol>
+        ${rows.some(r => r.Image) ? '<p class="route-credit">รูป: Wikimedia Commons (CC BY / CC BY-SA / CC0)</p>' : ''}
       </div>
     `;
   }
