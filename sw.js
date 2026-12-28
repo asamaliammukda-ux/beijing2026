@@ -13,6 +13,7 @@ const PRECACHE_URLS = [
   'data/universal-plan.csv',
   'data/yonghegong-route.csv',
   'data/shichahai-route.csv',
+  'data/summer-palace-route.csv',
   'images/hero-bg.jpg'
 ];
 

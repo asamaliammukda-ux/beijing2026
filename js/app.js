@@ -14,6 +14,7 @@
     parkPlan: [],
     templeRoute: [],
     shichahaiRoute: [],
+    summerPalaceRoute: [],
     budget: [],
     checklist: {},
     hero: {},
@@ -172,7 +173,7 @@
     try {
       showLoadingState();
 
-      const [itineraryData, restaurantsData, budgetData, checklistRes, heroRes, parkPlanData, templeRouteData, shichahaiRouteData] = await Promise.all([
+      const [itineraryData, restaurantsData, budgetData, checklistRes, heroRes, parkPlanData, templeRouteData, shichahaiRouteData, summerPalaceRouteData] = await Promise.all([
         fetchAndParseCSV('data/itinerary.csv'),
         fetchAndParseCSV('data/restaurants.csv'),
         fetchAndParseCSV('data/budget.csv'),
@@ -180,7 +181,8 @@
         fetch('data/hero.json'),
         fetchAndParseCSV('data/universal-plan.csv').catch(() => []),
         fetchAndParseCSV('data/yonghegong-route.csv').catch(() => []),
-        fetchAndParseCSV('data/shichahai-route.csv').catch(() => [])
+        fetchAndParseCSV('data/shichahai-route.csv').catch(() => []),
+        fetchAndParseCSV('data/summer-palace-route.csv').catch(() => [])
       ]);
 
       if (!checklistRes.ok) {
@@ -195,6 +197,7 @@
       state.parkPlan = parkPlanData;
       state.templeRoute = templeRouteData;
       state.shichahaiRoute = shichahaiRouteData;
+      state.summerPalaceRoute = summerPalaceRouteData;
       state.budget = budgetData;
       state.checklist = await checklistRes.json();
       state.hero = await heroRes.json();
@@ -588,7 +591,8 @@
         ` : '';
         const parkPlanHTML = item.Image === PARK_PLAN_IMAGE && state.parkPlan.length ? renderParkPlan(state.parkPlan) : '';
         const templeRouteHTML = item.Image === TEMPLE_ROUTE_IMAGE && state.templeRoute.length ? renderTempleRoute(state.templeRoute, 'เส้นทางไหว้พระวัดยงเหอกง')
-          : (topicText.includes('Shichahai') && !topicText.startsWith('เดินทาง') && state.shichahaiRoute.length ? renderTempleRoute(state.shichahaiRoute, 'จุดเที่ยวย่านสือช่าไห่') : '');
+          : (topicText.includes('Shichahai') && !topicText.startsWith('เดินทาง') && state.shichahaiRoute.length ? renderTempleRoute(state.shichahaiRoute, 'จุดเที่ยวย่านสือช่าไห่')
+          : (item.Image === 'images/itinerary/summer-palace.jpg' && state.summerPalaceRoute.length ? renderTempleRoute(state.summerPalaceRoute, 'แพลนเที่ยวพระราชวังฤดูร้อน') : ''));
 
         const amapHTML = hasAmap ? `
           <a href="${escapeHTML(item.Amap.trim())}" target="_blank" rel="noopener noreferrer" class="amap-pill-btn" title="Open in Amap (高德地图)">
